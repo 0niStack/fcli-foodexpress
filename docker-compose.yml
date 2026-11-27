@@ -1,0 +1,18 @@
+# fcli is a CLI, not a daemon: use `run --rm`, not `up`.
+# Works with: docker compose / podman compose / podman-compose
+services:
+  fcli:
+    image: docker.io/fortifydocker/fcli:latest
+    working_dir: /work
+    env_file:
+      - .env
+    volumes:
+      # Source code to scan (read-only). Default: ./target (clone of foodexpress-api)
+      - ${SRC_DIR:-./target}:/work:ro,Z
+      # Reports / exports land here on the host
+      - ./out:/out:Z
+      # Persist fcli login session between separate `run` commands
+      - fcli_session:/root/.fortify
+
+volumes:
+  fcli_session:
